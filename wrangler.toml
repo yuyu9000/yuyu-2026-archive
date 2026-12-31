@@ -1,0 +1,7 @@
+﻿name = "yuyu-2026-archive"
+compatibility_date = "2026-12-01"
+account_id = "a98f6698916a7586addd1aa343439cef"
+workers_dev = true
+
+[assets]
+directory = "./public-site"

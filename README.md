@@ -1,8 +1,8 @@
-# Yuyu Studio, 2026
+﻿# Yuyu Studio, 2026
 
 An interactive archive of everything Yuyu Studio shipped in 2026: games, game jam entries, hackathon projects and printables. Built for the DEV New Year Challenge (Build Your 2026 Archive).
 
-**Live:** https://yuyu9000.github.io/yuyu-2026-archive/
+**Live:** https://yuyu-2026-archive.yuyu-studio.workers.dev/
 
 ![Archive on desktop](screenshots/desktop.png)
 
