@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Yuyu Studio · 2026 archive</title>
+<meta name="claude:search" content="An interactive year-in-review archive of a small game studio drawn as a notebook page: eleven games, jam entries, hackathon projects and printables as taped cards with handwritten margin notes. Filter by sticky-note weeks or kinds, tap a note to read what each project taught, and see rejection stamps kept on purpose.">
+<meta name="claude:search" content="An interactive year-in-review archive of a small game studio: eleven games, jam entries, hackathon projects and printables as taped paper cards. Filter by week or kind, tap a note to read what each project taught, and read a list of rejections kept on purpose. Notebook-paper look with a yo-yo logo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f4efe4; --paper2:#ebe3d2; --ink:#1f2433; --soft:#5d6273; --red:#c8432b; --blue:#2d5d8f; --line:#d8cdb6;
+    --hand: "Caveat","Segoe Print","Bradley Hand","Comic Neue","Chalkboard SE",cursive;
+    --mono: ui-monospace,"Cascadia Mono","SF Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);font:17px/1.5 Georgia,"Iowan Old Style",serif;
+    background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(45,93,143,.07) 31px 32px);
+    padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 18px 60px}
+  header{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+  header img{width:64px;height:64px;border-radius:50%;border:2px solid var(--ink);background:#fff}
+  h1{font-size:clamp(30px,6vw,48px);margin:0;line-height:1.05;letter-spacing:-.5px}
+  h1 small{display:block;font:600 15px/1.4 var(--mono);color:var(--soft);letter-spacing:0;margin-top:6px}
+  .intro{max-width:680px;margin:18px 0 6px;font-size:18px}
+  .draft{background:#fff6a8;outline:1px dashed #b9a400;padding:0 3px}
+  .scribble{font-family:var(--hand);color:var(--red);font-size:26px;transform:rotate(-1.5deg);display:inline-block}
+
+  .tally{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+  .tally div{background:#fff;border:2px solid var(--ink);border-radius:4px;padding:8px 12px;box-shadow:3px 3px 0 var(--ink);min-width:110px}
+  .tally b{display:block;font:700 28px/1 var(--mono)}
+  .tally span{font:13px/1.3 var(--mono);color:var(--soft)}
+
+  .weeks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:26px 0 10px}
+  .week{all:unset;cursor:pointer;background:var(--paper2);border:2px solid var(--ink);border-radius:4px;padding:10px 12px;position:relative}
+  .week b{font:700 15px var(--mono);display:block}
+  .week i{font-family:var(--hand);font-style:normal;color:var(--blue);font-size:21px}
+  .week .bar{display:flex;gap:3px;margin-top:8px;flex-wrap:wrap}
+  .week .bar span{width:12px;height:12px;border-radius:50%;background:var(--ink);opacity:.8}
+  .week[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+  .week[aria-pressed=true] i{color:#ffd166}
+  .week[aria-pressed=true] .bar span{background:#ffd166}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+  .chip{all:unset;cursor:pointer;font:600 14px var(--mono);border:1.5px solid var(--ink);border-radius:999px;padding:6px 12px;background:#fff}
+  .chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+  .hint{font:13px var(--mono);color:var(--soft);margin:-8px 0 14px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
+  .card{background:#fff;border:2px solid var(--ink);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .15s, opacity .2s;position:relative}
+  .card:nth-child(3n+1){transform:rotate(-.6deg)} .card:nth-child(3n+2){transform:rotate(.5deg)}
+  .card.dim{opacity:.18;filter:grayscale(1)}
+  .card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-bottom:2px solid var(--ink)}
+  .card .body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+  .card h3{margin:0;font-size:20px;line-height:1.2}
+  .tags{display:flex;gap:6px;flex-wrap:wrap}
+  .tags span{font:12px var(--mono);background:var(--paper2);padding:2px 7px;border-radius:3px}
+  .status{font:600 13px var(--mono);color:var(--blue)}
+  .what{margin:0;font-size:16px}
+  .lesson{all:unset;cursor:pointer;font-family:var(--hand);color:var(--red);font-size:21px;line-height:1.35;margin-top:4px}
+  .lesson::before{content:"✎ "}
+  .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+  .links a{font:600 14px var(--mono);color:var(--ink);text-decoration-thickness:2px;text-underline-offset:3px}
+  .tape{position:absolute;top:-6px;left:50%;width:70px;height:18px;margin-left:-35px;background:rgba(255,209,102,.75);transform:rotate(-3deg)}
+
+  section h2{font-size:26px;margin:46px 0 4px}
+  section .sub{color:var(--soft);margin:0 0 14px;font-size:16px}
+  .bounces{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .bounces li{background:#fff;border-left:6px solid var(--red);padding:10px 14px;border-radius:2px}
+  .bounces b{font:700 14px var(--mono);display:block;color:var(--red)}
+  .how{background:#fff;border:2px dashed var(--ink);padding:14px 16px;border-radius:4px;max-width:760px}
+  footer{margin-top:40px;font:13px var(--mono);color:var(--soft)}
+  @media (max-width:640px){
+    body{font-size:16px}
+    .weeks{grid-template-columns:1fr}
+    .card,.card:nth-child(n){transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+  /* notebook extras */
+  body::before{content:"";position:fixed;top:0;bottom:0;left:max(10px,calc(50% - 560px));width:2px;background:rgba(200,67,43,.35);pointer-events:none}
+  h1 .u{position:relative;white-space:nowrap}
+  h1 .u svg{position:absolute;left:-2%;bottom:-12px;width:104%;height:16px;overflow:visible}
+  h1 .u path{fill:none;stroke:var(--red);stroke-width:3.5;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;animation:draw 1.1s .3s ease-out forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .scribble svg{width:46px;height:30px;vertical-align:-10px;margin-left:6px}
+  .scribble path{fill:none;stroke:var(--red);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .weeks{margin-bottom:18px}
+  .week:nth-child(1){background:#fff3a6;transform:rotate(-1deg)}
+  .week:nth-child(2){background:#ffd9d2;transform:rotate(.8deg)}
+  .week:nth-child(3){background:#d6ebff;transform:rotate(-.5deg)}
+  .week{border-width:0!important;box-shadow:0 3px 0 rgba(0,0,0,.08),0 8px 16px rgba(0,0,0,.08);transition:transform .15s}
+  .week:hover{transform:rotate(0) translateY(-2px)}
+  .week[aria-pressed=true]{background:var(--ink)!important}
+  .margin{position:absolute;right:10px;top:16px;font-family:var(--hand);font-size:20px;line-height:1.1;color:var(--ink);
+    background:#fff3a6;padding:4px 10px 6px;transform:rotate(4deg);box-shadow:0 3px 8px rgba(0,0,0,.18);max-width:70%;z-index:2}
+  .card:nth-child(even) .margin{background:#ffd9d2;transform:rotate(-3deg)}
+  .card{transition:transform .18s, opacity .2s, box-shadow .18s}
+  .card:hover{transform:translateY(-4px) rotate(0)!important;box-shadow:6px 8px 0 rgba(31,36,51,.12)}
+  .lesson[aria-expanded=true]{animation:wig .35s}
+  @keyframes wig{30%{transform:rotate(-1.5deg)}60%{transform:rotate(1deg)}}
+  .bounces{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+  .bounces li{position:relative;padding-right:92px}
+  .bounces li::after{content:"RETURNED";position:absolute;top:12px;right:10px;font:800 12px/1 var(--mono);letter-spacing:1px;color:var(--red);
+    border:2.5px solid var(--red);padding:4px 6px;border-radius:3px;transform:rotate(8deg);opacity:.8}
+  .chip{min-height:20px;padding:9px 14px}
+  .week:focus-visible,.chip:focus-visible,.lesson:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+  @media (max-width:640px){body::before{display:none}.tally div{min-width:0;flex:1 1 30%}.margin{font-size:18px}}
+  @media (prefers-reduced-motion:reduce){h1 .u path{animation:none;stroke-dashoffset:0}.lesson[aria-expanded=true]{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="img/yuyu.png" alt="Yuyu Studio yo-yo logo">
+    <h1>Yuyu Studio, <span class="u">2026<svg viewBox="0 0 100 16" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 20 3, 35 14, 52 8 S 82 4, 98 10"/></svg></span><small>an archive of everything I shipped · built for the DEV New Year Challenge</small></h1>
+  </header>
+
+  <p class="intro">I started Yuyu Studio this December with one goal: earn the first real dollar from things I make. Not one big bet. Lots of small ones: games, jams, hackathons, printables. A small prize I can actually win is worth more to me than a big one I can't.</p>
+  <p class="scribble">Tap a week, tap a kind, tap a note.<svg viewBox="0 0 46 30" aria-hidden="true"><path d="M3 6 C 14 2, 30 6, 34 22 M26 17 L34 23 L40 15"/></svg></p>
+
+  <div class="tally" id="tally"></div>
+
+  <div class="weeks" id="weeks"></div>
+  <div class="chips" id="chips"></div>
+  <p class="hint" id="hint">Showing everything.</p>
+
+  <div class="grid" id="grid"></div>
+
+  <section>
+    <h2>What bounced</h2>
+    <p class="sub">The rejections are part of the year too, so they stay in the archive.</p>
+    <ul class="bounces" id="bounces"></ul>
+  </section>
+
+  <section>
+    <h2>How this archive is built</h2>
+    <div class="how">
+      <p style="margin-top:0">One static page and one data file (<code>data.js</code>). Each project is a plain object, and the week strip, filters and counters above are all worked out from that list, so adding a project is a single entry. No framework and no build step. The only extra is an anonymous visit counter: no cookies, no IP, nothing about you.</p>
+      <p style="margin-bottom:0">I build with AI (Claude). I decide what to make, set the direction, play the games and ask for changes, and no jam entry goes out before I've played it. Every store page says AI was used. The words on this page were drafted with AI from my notes, and I approved each one.</p>
+    </div>
+  </section>
+
+  <footer>Yuyu Studio · December 2026 · This page counts anonymous visits: no names, no cookies.</footer>
+</div>
+
+<script>window.YUYU_STATS={g:'archive-2026',p:'web',v:1}</script>
+<script src="yuyu-track.js"></script>
+<script src="data.js"></script>
+<script>
+(() => {
+  const A = window.ARCHIVE;
+  const $ = id => document.getElementById(id);
+  const state = { week: null, kind: null };
+
+  // tally, all derived from the data
+  const count = k => A.items.filter(i => i.kinds.includes(k)).length;
+  const tally = [
+    [A.items.length, "things shipped"],
+    [count("game"), "games"],
+    [count("jam"), "game jams"],
+    [count("hackathon"), "hackathons"],
+    [count("printable"), "printables"],
+    [A.bounces.length, "rejections kept"]
+  ];
+  $("tally").innerHTML = tally.map(([n, t]) => `<div><b>${n}</b><span>${t}</span></div>`).join("");
+
+  // week strip
+  $("weeks").innerHTML = A.weeks.map(w => {
+    const n = A.items.filter(i => i.weeks.includes(w.id)).length;
+    return `<button class="week" data-week="${w.id}" aria-pressed="false"><b>${w.label}</b><i>${w.note}</i><div class="bar">${"<span></span>".repeat(n)}</div></button>`;
+  }).join("");
+
+  // kind chips
+  $("chips").innerHTML = Object.entries(A.kinds)
+    .map(([k, label]) => `<button class="chip" data-kind="${k}" aria-pressed="false">${label} · ${count(k)}</button>`).join("");
+
+  // cards
+  const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  $("grid").innerHTML = A.items.map((i, n) => `
+    <article class="card" data-id="${i.id}">
+      ${n % 4 === 0 ? '<span class="tape"></span>' : ""}
+      ${i.note ? `<span class="margin">${esc(i.note)}</span>` : ""}
+      <img src="${i.img}" alt="${esc(i.name)}" loading="lazy">
+      <div class="body">
+        <h3>${esc(i.name)}</h3>
+        <div class="tags">${i.kinds.map(k => `<span>${A.kinds[k]}</span>`).join("")}</div>
+        <div class="status">${esc(i.status)}</div>
+        <p class="what">${esc(i.what)}</p>
+        <button class="lesson" aria-expanded="false">what it taught me</button>
+        <div class="links">${i.links.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)} ↗</a>`).join("") || '<span class="status">no public link yet</span>'}</div>
+      </div>
+    </article>`).join("");
+
+  $("grid").addEventListener("click", e => {
+    const b = e.target.closest(".lesson"); if (!b) return;
+    const item = A.items.find(i => i.id === b.closest(".card").dataset.id);
+    const open = b.getAttribute("aria-expanded") === "true";
+    b.setAttribute("aria-expanded", String(!open));
+    b.textContent = open ? "what it taught me" : item.lesson;
+    if (!open) T.ev("note", item.id);
+    
+  });
+
+  $("bounces").innerHTML = A.bounces.map(b => `<li><b>${esc(b.who)}</b>${esc(b.what)}</li>`).join("");
+
+  const T = window.YuyuTrack || { ev(){} };
+  $("grid").addEventListener("click", e => { const a = e.target.closest(".links a"); if (a) T.ev("link", a.closest(".card").dataset.id); });
+  function apply() {
+    document.querySelectorAll(".week").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.week === state.week)));
+    document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.kind === state.kind)));
+    let shown = 0;
+    document.querySelectorAll(".card").forEach(c => {
+      const i = A.items.find(x => x.id === c.dataset.id);
+      const ok = (!state.week || i.weeks.includes(state.week)) && (!state.kind || i.kinds.includes(state.kind));
+      c.classList.toggle("dim", !ok); if (ok) shown++;
+    });
+    const w = A.weeks.find(x => x.id === state.week), k = A.kinds[state.kind];
+    $("hint").textContent = (!w && !k) ? "Showing everything." :
+      `${shown} of ${A.items.length}${k ? " · " + k : ""}${w ? " · " + w.label : ""}. Tap again to clear.`;
+  }
+  $("weeks").addEventListener("click", e => { const b = e.target.closest(".week"); if (!b) return; state.week = state.week === b.dataset.week ? null : b.dataset.week; T.ev("week", state.week || "all"); apply(); });
+  $("chips").addEventListener("click", e => { const b = e.target.closest(".chip"); if (!b) return; state.kind = state.kind === b.dataset.kind ? null : b.dataset.kind; T.ev("kind", state.kind || "all"); apply(); });
+})();
+</script>
+</body>
+</html>
